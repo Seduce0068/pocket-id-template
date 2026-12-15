@@ -64,7 +64,7 @@ services:
         target: /app/cache
         bind: {create_host_path: false}
     healthcheck:
-      test: ["/app/pocket-id", "healthcheck"]
+      test: ["CMD", "/app/pocket-id", "healthcheck"]
       interval: 30s
       timeout: 10s
       retries: 3
