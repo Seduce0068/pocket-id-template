@@ -15,11 +15,14 @@ Pocket ID（パスキー認証の OIDC プロバイダ）の Docker Compose 汎�
 1. `.env.example` を `.env` へコピーし、`ID_HOST` と `ENCRYPTION_KEY` を設定します。
    `ENCRYPTION_KEY` は最低16文字の秘密値です（生成例: `openssl rand -base64 32`）。
    一度設定したら変更しないでください（設定の復号に使われます）。
+   コピー直後に `chmod 600 .env` で権限を制限してください。`ENCRYPTION_KEY` が空のままでは compose が起動時にエラーで止まります（fail-fast）。
 2. データ用ディレクトリを作成します。
 
    ```bash
    mkdir -p data cache
    ```
+
+   compose の `user: "1000:1000"` に所有者を揃えてください（例: `sudo chown -R 1000:1000 data cache`。UIDを変更する場合は compose の user も同期してください）。
 
 3. 起動します。
 
@@ -66,6 +69,8 @@ Pocket ID 自体は自動アップデートしません。更新はイメージ�
    ```bash
    docker compose exec pocket-id /app/pocket-id export --path - > pocket-id-export.zip
    ```
+
+   `pocket-id-export.zip` にはセンシティブなデータが含まれるため、リポジトリ外へ保管し権限を制限してください（`.gitignore` の対象にもなっています）。
 
 2. イメージを pull して再作成します。
 
