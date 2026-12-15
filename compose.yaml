@@ -15,12 +15,12 @@ name: pocket-id
 
 services:
   pocket-id:
-    image: ghcr.io/pocket-id/pocket-id:v3
+    image: ghcr.io/pocket-id/pocket-id:v3@sha256:89d9e93bd17d938421e803efa8b36053586718e261dcb4417be010abb823d958
     pull_policy: missing
     container_name: pocket-id
     restart: unless-stopped
-    # v3 の既定ユーザーは 65532。データフォルダの所有者を合わせるか、
-    # 必要に応じて user を指定してください（例: "1000:1000"）。
+    # 本テンプレートは user: "1000:1000" を指定します。データフォルダ
+    # （./data, ./cache）は同じ UID/GID で chown してください（例: chown -R 1000:1000 data cache）。
     user: "1000:1000"
     read_only: true
     cap_drop: [ALL]

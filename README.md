@@ -80,6 +80,19 @@ Pocket ID 自体は自動アップデートしません。更新はイメージ�
 メジャーバージョンをまたぐ更新（v2 → v3 等）は専用ガイドに従ってください。
 ロールバックはバックアップからの復元のみです（v3 から v2 への自動戻しはありません）。
 
+## 設定の内訳（.env と compose の分担）
+
+Compose の `environment` は `env_file`（`.env`）より優先されます。そのため、下記は `.env` を編集しても反映されません。変更する場合は `compose.yaml` を編集してください。
+
+| 区分 | 項目 |
+| --- | --- |
+| `.env` で設定する | `ID_HOST`（必須・公開ホスト名）、`ENCRYPTION_KEY`（必須・秘密値）、`EMAIL_LOGIN_CODES` |
+| compose で固定 | `APP_URL`（`https://${ID_HOST}` から生成）、`HOST` / `PORT` / `ACTORS_HOST` / `ACTORS_PORT`（loopback 限定）、`TRUST_PROXY=127.0.0.1`、`UI_CONFIG_DISABLED`、`ALLOW_USER_SIGNUPS`、`WEBAUTHN_USER_VERIFICATION`、`ALLOW_INSECURE_CALLBACK_URLS`、`ANALYTICS_DISABLED`、`VERSION_CHECK_DISABLED`、`ICON_LIBRARY_URL`、`LOG_QUERY_ARGS` |
+
+ネットワーク前提: `network_mode: host` を使います（コンテナ分離が無効化される代わりに loopback バインドを前提にしています）。外部公開は同一ホストのリバースプロキシ経由に限定してください。
+
+イメージ: 既定はダイジェスト固定です。版を上げる場合はタグとダイジェストを更新し、`docker compose pull` 後に再作成してください（`pull_policy: missing` のため、タグだけでは自動更新されません）。
+
 ## ライセンス
 
 [AGPL-3.0-or-later](./LICENSE)
