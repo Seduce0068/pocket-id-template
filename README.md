@@ -92,9 +92,9 @@ Compose の `environment` は `env_file`（`.env`）より優先されます。�
 | 区分 | 項目 |
 | --- | --- |
 | `.env` で設定する | `ID_HOST`（必須・公開ホスト名）、`ENCRYPTION_KEY`（必須・秘密値）、`EMAIL_LOGIN_CODES` |
-| compose で固定 | `APP_URL`（`https://${ID_HOST}` から生成）、`HOST` / `PORT` / `ACTORS_HOST` / `ACTORS_PORT`（loopback 限定）、`TRUST_PROXY=127.0.0.1`、`UI_CONFIG_DISABLED`、`ALLOW_USER_SIGNUPS`、`WEBAUTHN_USER_VERIFICATION`、`ALLOW_INSECURE_CALLBACK_URLS`、`ANALYTICS_DISABLED`、`VERSION_CHECK_DISABLED`、`ICON_LIBRARY_URL`、`LOG_QUERY_ARGS` |
+| compose で固定 | `APP_URL`（`https://${ID_HOST}` から生成）、`HOST`（コンテナ内bind）/ `PORT` / `ACTORS_HOST` / `ACTORS_PORT`（公開ポートは `127.0.0.1:14111` のみ）、`TRUST_PROXY=127.0.0.1`、`UI_CONFIG_DISABLED`、`ALLOW_USER_SIGNUPS`、`WEBAUTHN_USER_VERIFICATION`、`ALLOW_INSECURE_CALLBACK_URLS`、`ANALYTICS_DISABLED`、`VERSION_CHECK_DISABLED`、`ICON_LIBRARY_URL`、`LOG_QUERY_ARGS` |
 
-ネットワーク前提: `network_mode: host` を使います（コンテナ分離が無効化される代わりに loopback バインドを前提にしています）。外部公開は同一ホストのリバースプロキシ経由に限定してください。
+ネットワーク前提: bridge ネットワークで公開ポートを `127.0.0.1:14111` に限定します（コンテナ側は全bindでもホスト公開は loopback のみ）。外部公開は同一ホストのリバースプロキシ経由に限定してください。プロキシは公開ポート経由で接続するため、転送ヘッダを信頼する場合は `TRUST_PROXY` にブリッジのゲートウェイを含めてください（既定は信頼しません）。
 
 イメージ: 既定はダイジェスト固定です。版を上げる場合はタグとダイジェストを更新し、`docker compose pull` 後に再作成してください（`pull_policy: missing` のため、タグだけでは自動更新されません）。
 
