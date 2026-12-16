@@ -33,18 +33,19 @@ services:
         max-size: "10m"
         max-file: "3"
     tmpfs: ["/tmp:rw,noexec,nosuid,size=32m,mode=1777"]
-    network_mode: host
+    # ホスト公開は loopback のみ（コンテナ側は全bind、公開は127.0.0.1へ限定）
+    ports: ["127.0.0.1:14111:14111"]
     entrypoint: ["/app/pocket-id"]
     env_file: ["./.env"]
     environment:
       # 必須: 公開URL（https）。ID_HOST は .env で定義する
       APP_URL: https://${ID_HOST:?ID_HOST is required}
       ENCRYPTION_KEY: ${ENCRYPTION_KEY:?ENCRYPTION_KEY is required}
-      HOST: 127.0.0.1
+      HOST: 0.0.0.0
       PORT: "14111"
       ACTORS_HOST: 127.0.0.1
       ACTORS_PORT: "1414"
-      # リバースプロキシ（Caddy 等、loopback）だけを信頼する
+      # 転送ヘッダーは既定で信頼しない（必要なら公開側ゲートウェイを含めて調整）
       TRUST_PROXY: "127.0.0.1"
       UI_CONFIG_DISABLED: "true"
       ALLOW_USER_SIGNUPS: disabled
