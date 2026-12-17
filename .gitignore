@@ -3,7 +3,7 @@
 .env.*
 
 # バックアップ（センシティブなデータを含む）
-pocket-id-export.zip
+pocket-id-export*.zip
 
 # データとキャッシュ（バックアップは別途管理する）
 data/

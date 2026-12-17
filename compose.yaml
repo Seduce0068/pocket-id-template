@@ -1,16 +1,14 @@
 # Pocket ID 汎用テンプレート（Docker Compose）
 #
 # 使い方:
-#   1. .env.example をコピーして .env を作成し、値を設定する
-#   2. docker compose up -d
+#   1. .env.example をコピーして .env を作成し、ID_HOST と ENCRYPTION_KEY を設定する（chmod 600 .env）
+#   2. mkdir -p data cache && chown -R 1000:1000 data cache
+#   3. docker compose up -d
 #
-# イメージタグの戦略:
-#   - v3        : すべての v3 リリースを取得する（メジャーアップデートはしない）
-#   - v3.1      : 3.1 のパッチリリースのみ
-#   - v3.1.0    : その特定リリースのみ（再現性を優先する場合）
-#   - latest    : すべてのリリース（次のメジャーも含むため非推奨）
-# 既定は v3 とし、pull することでマイナーアップデートを自動取得できる。
-# 再現性を優先する場合はバージョンを明記してください（例: v3.1.0）。
+# イメージタグとダイジェスト固定の戦略:
+#   - 既定はダイジェスト固定（v3@sha256:...）+ pull_policy: missing で再現性を優先する
+#   - バージョンを更新する場合はタグとダイジェストを明示的に更新し、docker compose pull && docker compose up -d を実行する
+#   - latest タグは破壊的メジャーアップデートを拾うため非推奨
 name: pocket-id
 
 services:
