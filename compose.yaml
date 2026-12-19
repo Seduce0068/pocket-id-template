@@ -30,7 +30,7 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
-    tmpfs: ["/tmp:rw,noexec,nosuid,size=32m,mode=1777"]
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777"]
     # ホスト公開は loopback のみ（コンテナ側は全bind、公開は127.0.0.1へ限定）
     ports: ["127.0.0.1:14111:14111"]
     entrypoint: ["/app/pocket-id"]

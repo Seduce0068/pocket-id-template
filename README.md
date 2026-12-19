@@ -66,7 +66,7 @@ Pocket ID 自体は自動アップデートしません。既定の `compose.yam
 1. バックアップを取得します（サービス起動中のまま取得できます）。
 
    ```bash
-   docker compose exec pocket-id /app/pocket-id export --path - > pocket-id-export.zip
+   (umask 077 && docker compose exec -T pocket-id /app/pocket-id export --path - > pocket-id-export.zip)
    ```
 
    `pocket-id-export.zip` にはセンシティブなデータが含まれるため、リポジトリ外へ保管し権限を制限してください（`pocket-id-export*.zip` は `.gitignore` の対象にもなっています）。

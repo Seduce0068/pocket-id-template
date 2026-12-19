@@ -17,7 +17,7 @@ This is a **public template repository**. Never commit:
 ## Configuration & Drift Rules
 
 - Keep `compose.yaml` image references pinned by digest (`ghcr.io/pocket-id/pocket-id:v3@sha256:...`) with `pull_policy: missing`.
-- Keep container hardening intact (`read_only: true`, `cap_drop: [ALL]`, `no-new-privileges:true`, loopback-only `127.0.0.1:14111:14111`, `pids_limit`, `mem_limit`, `tmpfs` with `noexec,nosuid`).
+- Keep container hardening intact (`read_only: true`, `cap_drop: [ALL]`, `no-new-privileges:true`, loopback-only `127.0.0.1:14111:14111`, `pids_limit`, `mem_limit`, `tmpfs` with `noexec,nosuid,nodev`).
 - Keep `.env.example` and `README.md` synchronized with `compose.yaml` (`environment` keys always override `env_file`).
 
 ## Verification Before Opening a PR
