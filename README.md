@@ -97,4 +97,4 @@ Compose の `environment` は `env_file`（`.env`）より優先されます。�
 
 ## ライセンス
 
-[AGPL-3.0-or-later](./LICENSE)
+[MIT License](./LICENSE)
